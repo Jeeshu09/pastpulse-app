@@ -14,7 +14,7 @@ function Pulse({ running }: { running: boolean }) {
 }
 
 // Who did each step. Hindsight remembers and reports. Our own code checks and decides.
-const WHO = { retain: 'Hindsight retain', reflect: 'Hindsight reflect', code: 'Our code', sample: 'Practice data' }
+const WHO = { retain: 'Hindsight retain', reflect: 'Hindsight reflect', code: 'Application logic', sample: 'Practice data' }
 
 interface Props { trace: Trace; name: string; fresh: boolean }
 

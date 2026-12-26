@@ -70,7 +70,7 @@ The replay is honest about how it works: Hindsight reads the whole history once,
 each event stays hidden until the step of the record it came from. This makes the
 replay free and repeatable.
 
-## What we learned by testing the real Hindsight
+## Key findings by testing the real Hindsight
 
 Our first design showed Hindsight today's results and asked what to review. It found the
 past event and then **dismissed it because the numbers were in range**. That is the same

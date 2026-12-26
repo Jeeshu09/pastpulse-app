@@ -28,7 +28,7 @@ only thing that can explain the difference is memory.
 | Screen | What it is for |
 |---|---|
 | **Home** | The ward at a glance: how many patients a plain range check flags, and how many memory flags |
-| **Why this alert?** | Shows the three steps behind an alert: what Hindsight reported, what our code traced, what our code compared |
+| **Why this alert?** | Shows the three steps behind an alert: what Hindsight reported, what application logic traced, what application logic compared |
 | **Check a new order** | Before a medicine is ordered, asks the patient's memory about earlier reactions to it or to a relative of it (for example, ibuprofen and diclofenac). It never says "safe": no record is not clearance |
 | **Ask memory** | A free question to one patient's memory, answered with the original records behind it |
 | **Compare** | Two patients side by side, to show why the same numbers mean different things |
@@ -125,7 +125,7 @@ results are compared for free. The app stops after 60 questions ($3) in total. S
 
 ## Test results with the real Hindsight
 
-| Version | Score | What we learned |
+| Version | Score | Key findings |
 |---|---|---|
 | One broad question | 6/7 | Missed a past bleed |
 | One question per body system | 12/21 | Found the past event, then dismissed it |

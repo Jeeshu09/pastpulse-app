@@ -26,7 +26,7 @@ interface Props {
   onClear?: () => void // missing during a replay, when nothing can be changed
 }
 
-// A short account of how this alert came about: who said what, and what our code checked.
+// A short account of how this alert came about: who said what, and what application logic checked.
 function Why({ alert, outOfRange }: { alert: Alert; outOfRange?: string }) {
   const [open, setOpen] = useState(false)
   const event = alert.past_event
@@ -43,10 +43,10 @@ function Why({ alert, outOfRange }: { alert: Alert; outOfRange?: string }) {
           {event ? (
             <>
               <span><b>1. Hindsight reported</b> {event.what_happened}, {showDate(event.date)}. It never saw today’s results.</span>
-              <span><b>2. Our code traced it</b> {event.record_id
+              <span><b>2. Application logic traced it</b> {event.record_id
                 ? `to a hospital record${event.date_confirmed ? ' and confirmed the date' : ', but could not confirm the date'}.`
                 : 'but found no original record. Please read the full file.'}</span>
-              <span><b>3. Our code compared today’s results</b>{outOfRange ? ` (out of range: ${outOfRange})` : ''}.
+              <span><b>3. Application logic compared today’s results</b>{outOfRange ? ` (out of range: ${outOfRange})` : ''}.
                 {event.present_again.length > 0 ? ` Present again now: ${list(event.present_again)}.` : ''}</span>
               <span className="why-end">Code decides what counts. The doctor decides what to do.</span>
             </>
