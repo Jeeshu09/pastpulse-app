@@ -7,6 +7,16 @@ what is different about *this* patient. Memory is powered by
 > Demo with invented patients only. The ranges and rules have not been approved by a
 > doctor. The app never diagnoses or prescribes. The doctor always decides.
 
+## Tech Stack
+
+| Component | Technology |
+|---|---|
+| Frontend | React 19, TypeScript, Vite, CSS |
+| Backend | Python, FastAPI |
+| Database | SQLite |
+| AI Memory | Hindsight |
+| Testing | Automated backend tests and live memory evaluation |
+
 ## The idea
 
 A result can be normal and still be a warning for one particular patient. The ward has
@@ -37,6 +47,14 @@ only thing that can explain the difference is memory.
 | **How it was tested** | The real test history against Hindsight, in plain words |
 
 Press `/` anywhere to search for a patient or a page.
+
+## Patient Search and Filtering
+
+- Search patients by name, age or gender.
+- Filter the patient list as you type.
+- View the number of matching patients.
+- Display an empty-state message when no patients match.
+- Open a matching patient's clinical dashboard.
 
 ## Watch it learn
 
@@ -139,6 +157,24 @@ purpose. Hindsight has also read the histories of the patients in the app now, o
 kept as a free test. This is a small test on invented patients, and not proof of medical
 safety.
 
+## Latest Verification
+
+Verification performed on 27 December 2026.
+
+| Check | Result |
+|---|---|
+| Backend automated tests | 138 passed |
+| Live Hindsight memory test | 7/7 passed |
+| TypeScript and production build | Passed |
+| Patient name search | Passed |
+| GitHub repository update | Successful |
+
+The 7/7 live test is a separate verification run from
+the original historical evaluation above.
+
+These results are for a prototype using invented patients,
+not evidence of clinical safety.
+
 ## Reviewed with Band
 
 Two agents in Band Desktop reviewed the code: one looked for risks and the other checked
@@ -172,7 +208,30 @@ Needs Node 22 or newer, with the backend running in another Terminal tab:
     npm run dev      # live preview while you edit
     npm run build    # checks the types and updates frontend/dist
 
+## Security and Privacy
+
+- Keep the Hindsight API key in the local .env file.
+- Never commit API keys or private patient information.
+- Use invented patient records for demonstrations.
+- Authentication is not implemented.
+- Run locally; do not expose the backend publicly.
+
 ## Not done yet
 
 Reading scanned reports, logins and shared learning between patients. There are no
 logins, so run it only on your own computer.
+
+
+## Credits and Contributions
+
+Original project:
+[PastPulse / patient-memory](https://github.com/ravi-sasank/patient-memory).
+
+AI memory integration:
+[Hindsight](https://github.com/vectorize-io/hindsight).
+
+Updates in this repository include patient search and filtering,
+documentation improvements, frontend build verification,
+and an additional live Hindsight evaluation.
+
+Original project authorship is acknowledged.
