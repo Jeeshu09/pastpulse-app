@@ -1,5 +1,8 @@
 # PastPulse
 
+**Public demo:** [Open PastPulse](https://pastpulse-app.onrender.com)
+
+
 An AI agent that remembers every hospital patient, so any doctor on any shift knows
 what is different about *this* patient. Memory is powered by
 [Hindsight](https://github.com/vectorize-io/hindsight).
@@ -132,7 +135,7 @@ Each light also has an icon and a word, so it does not depend on colour alone.
 
     bash backend.sh          # practice mode, free
     bash backend.sh live     # real Hindsight, about $0.10 per history check
-    bash backend.sh test     # free tests (138)
+    bash backend.sh test     # free tests (140)
 
 Then open http://127.0.0.1:8010 for the dashboard, or add `/docs` for the raw API. Live mode needs a Hindsight API key. `bash memory_test.sh`
 asks for it once and saves it in the hidden file `.env`, which is never uploaded.
@@ -163,7 +166,7 @@ Verification performed on 27 December 2026.
 
 | Check | Result |
 |---|---|
-| Backend automated tests | 138 passed |
+| Backend automated tests | 140 passed |
 | Live Hindsight memory test | 7/7 passed |
 | TypeScript and production build | Passed |
 | Patient name search | Passed |
@@ -213,8 +216,8 @@ Needs Node 22 or newer, with the backend running in another Terminal tab:
 - Keep the Hindsight API key in the local .env file.
 - Never commit API keys or private patient information.
 - Use invented patient records for demonstrations.
-- Authentication is not implemented.
-- Run locally; do not expose the backend publicly.
+- Optional HTTP Basic authentication is available for local private mode.
+- Run live mode locally. The hosted public demo is read-only and uses practice mode.
 
 ## Not done yet
 
