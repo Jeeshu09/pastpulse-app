@@ -4,12 +4,12 @@ The ward has six patients with different illnesses, medicines and results. For f
 them, all 17 results are in range, so without memory the app can only say "in range".
 With Hindsight it asks the doctor to look at four of them:
 
-| Patient | Moving inside the normal range | What memory adds |
-|---|---|---|
-| Venkat | Creatinine rising after contrast dye | The same dye injured his kidneys in March 2026 |
-| Suresh | Haemoglobin falling on diclofenac | He had a bleeding ulcer on it in August 2025 |
-| Anitha | Platelets falling on heparin | She had a heparin reaction in May 2024 |
-| Imran | Bedtime sugar falling on insulin | The same dose caused a severe low in June 2026 |
+| Patient | Moving inside the normal range       | What memory adds                                    |
+| ------- | ------------------------------------ | --------------------------------------------------- |
+| Venkat  | Creatinine rising after contrast dye | The same dye injured his kidneys in March 2026      |
+| Suresh  | Haemoglobin falling on diclofenac    | He had a bleeding ulcer on it in August 2025        |
+| Anitha  | Platelets falling on heparin         | She had a heparin reaction in May 2024              |
+| Imran   | Bedtime sugar falling on insulin     | The same dose caused a severe low in June 2026      |
 | Prakash | Creatinine rising after contrast dye | He has had the dye before without harm, so no alert |
 
 **Venkat and Prakash are a matched pair.** Both had contrast dye on the same day, and
@@ -36,18 +36,18 @@ The loop at the end is the learning: what a doctor decides goes back into memory
 
 ## What we use
 
-| Hindsight feature | How we use it | Where |
-|---|---|---|
-| Memory banks | One per patient, so histories never mix | `store.py`, `add_patient` |
-| Retain | Records, doctors' decisions and corrections, each with its own document id, so nothing is stored twice | `memory.py`, `sync` |
-| Timestamps and time zone | Each memory has its real date, in Indian time | `memory.py`, `sync` |
-| Reflect with a response schema | One question returns a list of past events, their dates and their causes | `memory.py`, `build_question` and `SCHEMA` |
-| Source facts | Each alert shows the original record behind it | `grounding.py`, `agent.py` |
-| Reflect mission | Report only what the records say. Never diagnose | `memory.py`, `MISSION` |
-| Directives | Three standing rules on every bank: records only, never diagnose, never treat a missing record as safety | `memory.py`, `DIRECTIVES` and `_set_rules` |
-| Reflect with source facts, free question | "Ask memory": one free-text question, shown with the records behind the answer | `memory.py`, `ask` |
-| Reflect with a second schema | "Check a new order": past reactions to a medicine or its relatives, as structured output | `memory.py`, `ORDER_SCHEMA` and `check_order` |
-| List memories | "Look inside": the facts Hindsight itself stored, which cost no question | `memory.py`, `inspect` |
+| Hindsight feature                        | How we use it                                                                                            | Where                                         |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| Memory banks                             | One per patient, so histories never mix                                                                  | `store.py`, `add_patient`                     |
+| Retain                                   | Records, doctors' decisions and corrections, each with its own document id, so nothing is stored twice   | `memory.py`, `sync`                           |
+| Timestamps and time zone                 | Each memory has its real date, in Indian time                                                            | `memory.py`, `sync`                           |
+| Reflect with a response schema           | One question returns a list of past events, their dates and their causes                                 | `memory.py`, `build_question` and `SCHEMA`    |
+| Source facts                             | Each alert shows the original record behind it                                                           | `grounding.py`, `agent.py`                    |
+| Reflect mission                          | Report only what the records say. Never diagnose                                                         | `memory.py`, `MISSION`                        |
+| Directives                               | Three standing rules on every bank: records only, never diagnose, never treat a missing record as safety | `memory.py`, `DIRECTIVES` and `_set_rules`    |
+| Reflect with source facts, free question | "Ask memory": one free-text question, shown with the records behind the answer                           | `memory.py`, `ask`                            |
+| Reflect with a second schema             | "Check a new order": past reactions to a medicine or its relatives, as structured output                 | `memory.py`, `ORDER_SCHEMA` and `check_order` |
+| List memories                            | "Look inside": the facts Hindsight itself stored, which cost no question                                 | `memory.py`, `inspect`                        |
 
 ## How it improves over time
 
@@ -70,19 +70,19 @@ The replay is honest about how it works: Hindsight reads the whole history once,
 each event stays hidden until the step of the record it came from. This makes the
 replay free and repeatable.
 
-## Key findings by testing the real Hindsight
+## Original implementation: Hindsight testing results
 
 Our first design showed Hindsight today's results and asked what to review. It found the
 past event and then **dismissed it because the numbers were in range**. That is the same
 mistake the app exists to prevent.
 
-| Design | Score |
-|---|---|
-| One broad question | 6 of 7 |
-| One question per body system, with today's results | 12 of 21 |
-| Hindsight reports the past, code decides | 19 of 21 |
-| Normal ranges and time zone added | 20 of 21 |
-| A rule of ours removed | **21 of 21** |
+| Design                                             | Score        |
+| -------------------------------------------------- | ------------ |
+| One broad question                                 | 6 of 7       |
+| One question per body system, with today's results | 12 of 21     |
+| Hindsight reports the past, code decides           | 19 of 21     |
+| Normal ranges and time zone added                  | 20 of 21     |
+| A rule of ours removed                             | **21 of 21** |
 
 These scores come from our first five patients. They shared one identical chart on
 purpose, so that only memory could explain a different answer. Hindsight has also read
