@@ -168,6 +168,38 @@ def create_app(store=None, memory=None, max_questions=None):
 
     @app.middleware("http")
     async def protect(request: Request, call_next):
+        import base64
+        import binascii
+        import secrets
+
+        password = os.environ.get("PRIVATE_APP_PASSWORD")
+        if os.environ.get("PUBLIC_DEMO") != "1" and password:
+            authorized = False
+            try:
+                scheme, token = request.headers.get(
+                    "Authorization", ""
+                ).split(" ", 1)
+                if scheme.lower() == "basic":
+                    supplied = base64.b64decode(
+                        token, validate=True
+                    )
+                    expected = ("admin:" + password).encode()
+                    authorized = secrets.compare_digest(
+                        supplied, expected
+                    )
+            except (ValueError, binascii.Error):
+                pass
+
+            if not authorized:
+                return JSONResponse(
+                    status_code=401,
+                    content={"detail": "Authentication required."},
+                    headers={
+                        "WWW-Authenticate": 'Basic realm="PastPulse"',
+                        "Cache-Control": "no-store",
+                    },
+                )
+
         if os.environ.get("PUBLIC_DEMO") == "1":
             if request.method not in ("GET", "HEAD", "OPTIONS"):
                 return JSONResponse(

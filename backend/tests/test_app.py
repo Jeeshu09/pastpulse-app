@@ -943,3 +943,36 @@ def test_inspect_is_free_and_failure_is_not_silent(tmp_path):
             raise MemoryUnavailable("Hindsight could not be reached.")
     (tmp_path / "b").mkdir()
     assert make(tmp_path / "b", Down()).get("/api/patients/venkat/inspect").status_code == 502
+
+
+def test_private_authentication(tmp_path, monkeypatch):
+    monkeypatch.delenv("PUBLIC_DEMO", raising=False)
+    monkeypatch.setenv("PRIVATE_APP_PASSWORD", "test-only-password")
+    client = make(tmp_path)
+
+    assert client.get("/api/patients").status_code == 401
+
+    assert client.get(
+        "/api/patients", auth=("admin", "wrong")
+    ).status_code == 401
+
+    assert client.get(
+        "/api/patients", auth=("admin", "test-only-password")
+    ).status_code == 200
+
+    assert client.post(
+        "/api/patients/venkat/check"
+    ).status_code == 401
+
+
+def test_public_demo_security(tmp_path, monkeypatch):
+    monkeypatch.setenv("PUBLIC_DEMO", "1")
+    monkeypatch.setenv("PRIVATE_APP_PASSWORD", "test-only-password")
+    client = make(tmp_path)
+
+    assert client.get("/api/patients").status_code == 200
+
+    for method in ("POST", "PUT", "PATCH", "DELETE"):
+        assert client.request(
+            method, "/api/patients"
+        ).status_code == 403

@@ -235,3 +235,18 @@ documentation improvements, frontend build verification,
 and an additional live Hindsight evaluation.
 
 Original project authorship is acknowledged.
+
+## Security and verification
+
+- Optional HTTP Basic authentication for local private mode.
+- Set PRIVATE_APP_PASSWORD before starting the local server.
+- Username: admin. Never commit actual passwords.
+- Unauthorized requests are rejected with HTTP 401.
+- Public demo remains accessible and read-only.
+- Public demo uses a separate practice database.
+- 140 automated backend tests passed.
+- Live Hindsight memory retrieval verified on one fictional patient in 23.6 seconds.
+
+This is a demonstration prototype, not a clinically
+validated production healthcare system. Remote private
+access requires HTTPS and additional security controls.
