@@ -80,12 +80,12 @@ My favourite test is Venkat's neighbour, Prakash. Same dye, same day, same creat
 
 PastPulse warns about Venkat and stays quiet about Prakash, who has had the dye before without harm.
 
-| | Venkat | Prakash |
-|---|---|---|
-| Creatinine | 0.9, 1.0, 1.1 | 0.9, 1.0, 1.1 |
-| Without memory | All results in range | All results in range |
+|                   | Venkat                                | Prakash                    |
+| ----------------- | ------------------------------------- | -------------------------- |
+| Creatinine        | 0.9, 1.0, 1.1                         | 0.9, 1.0, 1.1              |
+| Without memory    | All results in range                  | All results in range       |
 | What memory knows | This dye injured his kidneys in March | He has had this dye safely |
-| With memory | Review kidneys | Nothing to review |
+| With memory       | Review kidneys                        | Nothing to review          |
 
 No threshold can separate these two men. A stricter limit would flag both, and a looser one would miss both. This is the clearest case I have found for [agent memory](https://vectorize.io/what-is-agent-memory) as the core of a product rather than an extra.
 
@@ -113,7 +113,7 @@ My 21 checks used invented patients, and no doctor has approved the ranges or ru
 
 What I trust is the shape of it: memory remembers, code compares, and the doctor decides.
 
-The code is here: [PastPulse on GitHub](https://github.com/ravi-sasank/patient-memory). If you have built an agent that found the right memory and then ignored it, I would like to hear how you fixed it.
+Original project source: [PastPulse on GitHub](https://github.com/ravi-sasank/patient-memory). If you have built an agent that found the right memory and then ignored it, I would like to hear how you fixed it.
 
 Thanks to Code.in for setting the challenge, and to the Vectorize team for Hindsight.
 
