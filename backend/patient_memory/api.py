@@ -128,7 +128,7 @@ class NewCorrection(BaseModel):
 def create_app(store=None, memory=None, max_questions=None):
     folder = Path(__file__).resolve().parent.parent
     if memory is None:
-        if os.environ.get("MEMORY_MODE", "practice") == "live":
+        if os.environ.get("PUBLIC_DEMO") != "1" and os.environ.get("MEMORY_MODE", "practice") == "live":
             key = os.environ.get("HINDSIGHT_API_KEY")
             if not key:
                 raise RuntimeError("Live mode needs HINDSIGHT_API_KEY.")
@@ -137,7 +137,8 @@ def create_app(store=None, memory=None, max_questions=None):
         else:
             memory = PracticeMemory()
     # Practice and live keep separate databases, so their answers never mix.
-    store = store or Store(folder / f"{memory.mode}.db")
+    db_name = "public_demo.db" if os.environ.get("PUBLIC_DEMO") == "1" else f"{memory.mode}.db"
+    store = store or Store(folder / db_name)
     load_sample_patients(store)
     store.backup()
     if max_questions is None:
@@ -158,10 +159,22 @@ def create_app(store=None, memory=None, max_questions=None):
     # Only this computer may use the app, and only its own pages may change data.
     # Otherwise another website open in the same browser could spend credits.
     app.add_middleware(TrustedHostMiddleware,
-                       allowed_hosts=["127.0.0.1", "localhost", "testserver"])
+                       allowed_hosts=["127.0.0.1", "localhost", "testserver"] + (
+            [os.environ["RENDER_EXTERNAL_HOSTNAME"]]
+            if os.environ.get("PUBLIC_DEMO") == "1"
+            and os.environ.get("RENDER_EXTERNAL_HOSTNAME")
+            else []
+        ))
 
     @app.middleware("http")
     async def protect(request: Request, call_next):
+        if os.environ.get("PUBLIC_DEMO") == "1":
+            if request.method not in ("GET", "HEAD", "OPTIONS"):
+                return JSONResponse(
+                    status_code=403,
+                    content={"detail": "Public demo is read-only."}
+                )
+
         origin = request.headers.get("origin")
         own = {f"http://{request.headers.get('host')}", *DEV_PAGES}
         if request.method not in ("GET", "HEAD", "OPTIONS") and origin not in {None, *own}:
