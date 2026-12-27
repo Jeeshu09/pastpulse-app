@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { LoaderCircle, UserPlus } from 'lucide-react'
 import { wardStatus } from './wardStatus'
 import type { Card } from './types'
@@ -11,6 +12,12 @@ interface Props {
 
 // Every patient on the ward in one clean list. Each row opens that patient.
 export default function Patients({ cards, reading, onOpen, onAdd }: Props) {
+  const [query, setQuery] = useState('')
+  const filteredCards = cards.filter(card =>
+    `${card.name} ${card.age} ${card.sex}`
+      .toLowerCase()
+      .includes(query.trim().toLowerCase())
+  )
   return (
     <article className="page patients-page">
       <header className="page-head">
@@ -23,11 +30,25 @@ export default function Patients({ cards, reading, onOpen, onAdd }: Props) {
         </div>
       </header>
 
+      <div style={{ marginBottom: 16 }}>
+        <input
+          type="search"
+          aria-label="Search patients"
+          placeholder="Search by name, age or gender..."
+          value={query}
+          onChange={e => setQuery(e.target.value)}
+          style={{ width: '100%', padding: 12, borderRadius: 8, border: '1px solid #999' }}
+        />
+        <p className="soft" aria-live="polite">
+          Showing {filteredCards.length} of {cards.length} patients
+        </p>
+      </div>
+      {filteredCards.length === 0 && <p>No patients found.</p>}
       <ul className="pt-list">
         <li className="pt-heading" aria-hidden="true">
           <span>Patient</span><span>Ranges alone</span><span>With memory</span>
         </li>
-        {cards.map((card) => {
+        {filteredCards.map((card) => {
           const memory = wardStatus(card, true)
           const range = wardStatus(card, false)
           const reads = reading === card.id
